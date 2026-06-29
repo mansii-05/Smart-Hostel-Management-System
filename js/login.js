@@ -1,63 +1,48 @@
-// login Page 
-document.getElementById("loginForm").addEventListener("submit", function(e){
+// Login Page
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e){
 
     e.preventDefault();
 
-    let username = document.getElementById("username").value;
-    let password = document.getElementById("password").value;
+    let username =
+        document.getElementById("username").value;
+
+    let password =
+        document.getElementById("password").value;
+
+    /* STUDENT LOGIN */
 
     let students =
-    JSON.parse(localStorage.getItem("students"))
-    || [];
+        JSON.parse(
+            localStorage.getItem("students")
+        ) || [];
 
-let foundStudent =
-    students.find(student =>
-        student.email === username &&
-        student.password === password
-    );
+    let foundStudent =
+        students.find(student =>
+            student.email === username &&
+            student.password === password
+        );
 
-if(foundStudent){
+    if(foundStudent){
 
-    localStorage.setItem(
-        "loggedIn",
-        "true"
-    );
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
 
-    localStorage.setItem(
-        "currentStudent",
-        JSON.stringify(foundStudent)
-    );
+        localStorage.setItem(
+            "currentStudent",
+            JSON.stringify(foundStudent)
+        );
 
-    window.location.href =
-    "dashboard.html";
-}
-else{
-    document.getElementById("message")
-    .innerText =
-    "Invalid Email or Password";
-}
-
-});
-
-
-
-/* 
-//local storage
-document.getElementById("loginForm").addEventListener("submit", function(e){
-
-    e.preventDefault();
-
-    let username = document.getElementById("username").value;
-    let password = document.getElementById("password").value;
-
-    if(username === "student" && password === "1234"){
-
-        localStorage.setItem("loggedIn", "true");
-
-        window.location.href = "dashboard.html";
+        window.location.href =
+            "dashboard.html";
     }
     else{
-        document.getElementById("message").innerText =
-        "Invalid username or password";
+        document.getElementById("message")
+        .innerText =
+        "Invalid Email or Password";
     }
-}); */
+
+});

@@ -1,0 +1,27 @@
+body{
+    background: #f1faee;
+    font-family: Arial;
+    padding: 40px;
+}
+
+h1{
+    color: #1b4332;
+    margin-bottom: 30px;
+}
+
+.room-card{
+    width: 350px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.room-card h2{
+    color: #2d6a4f;
+    margin-bottom: 20px;
+}
+
+.room-card p{
+    margin: 15px 0;
+}

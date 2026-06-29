@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>🌿 HostelHub</h2>
+
+        <ul>
+            <li>Dashboard</li>
+            <li>Students</li>
+            <li>Rooms</li>
+            <li>Allotment</li>
+            <li>Complaints</li>
+            <li>Notices</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="studentCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Rooms</h3>
+                <p>20</p>
+            </div>
+
+            <div class="card">
+                <h3>Complaints</h3>
+                <p>0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>
