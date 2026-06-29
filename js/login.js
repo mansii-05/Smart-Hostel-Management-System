@@ -6,16 +6,36 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
     let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
 
-    if(username === "student" && password === "1234"){
+    let students =
+    JSON.parse(localStorage.getItem("students"))
+    || [];
 
-    localStorage.setItem("loggedIn", "true");
+let foundStudent =
+    students.find(student =>
+        student.email === username &&
+        student.password === password
+    );
 
-    window.location.href = "dashboard.html";
+if(foundStudent){
+
+    localStorage.setItem(
+        "loggedIn",
+        "true"
+    );
+
+    localStorage.setItem(
+        "currentStudent",
+        JSON.stringify(foundStudent)
+    );
+
+    window.location.href =
+    "dashboard.html";
 }
-    else{
-        document.getElementById("message").innerText =
-        "Invalid username or password";
-    }
+else{
+    document.getElementById("message")
+    .innerText =
+    "Invalid Email or Password";
+}
 
 });
 
