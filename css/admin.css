@@ -34,10 +34,16 @@ body{
     cursor:pointer;
 }
 
-.sidebar li:hover{
-    background:#2d6a4f;
+.sidebar a{
+    color: #d8f3dc;
+    text-decoration: none;
+    display: block;
+    width: 100%;
 }
 
+.sidebar li:hover{
+    background: #2d6a4f;
+}
 .main-content{
     flex:1;
     padding:30px;

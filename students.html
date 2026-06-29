@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" href="css/students.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🌿 HostelHub</h2>
+
+    <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li>Rooms</li>
+        <li>Allotment</li>
+        <li>Complaints</li>
+        <li>Notices</li>
+        <li onclick="logout()">Logout</li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Registered Students</h1>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/students.js"></script>
+
+</body>
+</html>
