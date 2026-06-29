@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
+
     <script>
         if(localStorage.getItem("loggedIn") !== "true"){
             window.location.href = "login.html";
         }
-        </script>
+    </script>
+
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
 <body>
 
     <!-- Sidebar -->
@@ -18,13 +21,12 @@
         <h2>HostelHub</h2>
 
         <ul>
-            <li>Dashboard</li>
-            <!-- <li>Rooms</li> -->
-             <li><a href="#">Rooms</a></li>
-            <li>Fees</li>
-            <li>Complaints</li>
-            <li>Notices</li>
-            <li>Profile</li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#">Rooms</a></li>
+            <li><a href="#">Fees</a></li>
+            <li><a href="#">Complaints</a></li>
+            <li><a href="#">Notices</a></li>
+            <li><a href="#">Profile</a></li>
             <li onclick="logout()">Logout</li>
         </ul>
     </div>
@@ -32,47 +34,69 @@
     <!-- Main Content -->
     <div class="main-content">
 
-    <div class="topbar">
-        <h2>Welcome, Mansi 👋</h2>
+        <!-- Top Bar -->
+        <div class="topbar">
 
-        <div class="profile">
-            🔔
-            <img src="https://i.pravatar.cc/40" alt="profile">
+            <h2 id="welcome"></h2>
+
+            <div class="profile">
+                🔔
+                <img id="profilePic" alt="Profile">
+            </div>
+
         </div>
+
+        <h1>Student Dashboard</h1>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>🏠 Room Number</h3>
+                <p>204</p>
+            </div>
+
+            <div class="card">
+                <h3>💰 Pending Fees</h3>
+                <p>₹5000</p>
+            </div>
+
+            <div class="card">
+                <h3>🛠 Complaints</h3>
+                <p>2</p>
+            </div>
+
+            <div class="card">
+                <h3>📢 Notices</h3>
+                <p>5</p>
+            </div>
+
+        </div>
+
+        <!-- Student Information -->
+        <div class="student-details">
+
+            <h3>Student Information</h3>
+
+            <p id="studentName"></p>
+
+            <p id="studentRoll"></p>
+
+            <p id="studentEmail"></p>
+
+        </div>
+
     </div>
 
-    <h1>Student Dashboard</h1>
+    <script>
+        function logout(){
+            localStorage.removeItem("loggedIn");
+            localStorage.removeItem("currentStudent");
+            window.location.href = "login.html";
+        }
+    </script>
 
-    <div class="cards">
+    <script src="js/dashboard.js"></script>
 
-        <div class="card">
-            <h3>🏠 Room Number</h3>
-            <p>204</p>
-        </div>
-
-        <div class="card">
-            <h3>💰 Pending Fees</h3>
-            <p>₹5000</p>
-        </div>
-
-        <div class="card">
-            <h3>🛠 Complaints</h3>
-            <p>2</p>
-        </div>
-
-        <div class="card">
-            <h3>📢 Notices</h3>
-            <p>5</p>
-        </div>
-
-    </div>
-
-</div>
-<script>
-    function logout(){
-        localStorage.removeItem("loggedIn");
-        window.location.href = "login.html";
-    }
-</script>
 </body>
 </html>
