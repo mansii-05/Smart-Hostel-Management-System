@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script>
+        if(localStorage.getItem("loggedIn") !== "true"){
+            window.location.href = "login.html";
+        }
+        </script>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <ul>
+            <li>Dashboard</li>
+            <!-- <li>Rooms</li> -->
+             <li><a href="#">Rooms</a></li>
+            <li>Fees</li>
+            <li>Complaints</li>
+            <li>Notices</li>
+            <li>Profile</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+    <div class="topbar">
+        <h2>Welcome, Mansi 👋</h2>
+
+        <div class="profile">
+            🔔
+            <img src="https://i.pravatar.cc/40" alt="profile">
+        </div>
+    </div>
+
+    <h1>Student Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🏠 Room Number</h3>
+            <p>204</p>
+        </div>
+
+        <div class="card">
+            <h3>💰 Pending Fees</h3>
+            <p>₹5000</p>
+        </div>
+
+        <div class="card">
+            <h3>🛠 Complaints</h3>
+            <p>2</p>
+        </div>
+
+        <div class="card">
+            <h3>📢 Notices</h3>
+            <p>5</p>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    function logout(){
+        localStorage.removeItem("loggedIn");
+        window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>
