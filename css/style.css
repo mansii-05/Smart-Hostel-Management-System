@@ -164,6 +164,15 @@ button:hover{
     box-shadow: 0 0 5px rgba(64,145,108,0.4);
 }
 
+.login-card select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+}  
+
 /* ================= MESSAGE ================= */
 
 #message{

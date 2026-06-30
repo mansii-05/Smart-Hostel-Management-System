@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
 
     <script>
-        if(localStorage.getItem("loggedIn") !== "true"){
+        if (localStorage.getItem("loggedIn") !== "true") {
             window.location.href = "login.html";
         }
     </script>
@@ -21,8 +22,7 @@
         <h2>HostelHub</h2>
 
         <ul>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li> 
             <li><a href="#">Fees</a></li>
             <li><a href="#">Complaints</a></li>
             <li><a href="#">Notices</a></li>
@@ -75,21 +75,19 @@
 
         <!-- Student Information -->
         <div class="student-details">
-
             <h3>Student Information</h3>
-
             <p id="studentName"></p>
-
             <p id="studentRoll"></p>
-
             <p id="studentEmail"></p>
-
         </div>
-
+        <div class="student-details">
+            <h3>📢 Notices</h3>
+            <div id="studentNotices"></div>
+        </div>
     </div>
 
     <script>
-        function logout(){
+        function logout() {
             localStorage.removeItem("loggedIn");
             localStorage.removeItem("currentStudent");
             window.location.href = "login.html";
@@ -99,4 +97,5 @@
     <script src="js/dashboard.js"></script>
 
 </body>
+
 </html>

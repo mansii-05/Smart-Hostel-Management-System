@@ -152,7 +152,22 @@ body{
     font-size: 16px;
 }
 
+/* #studentNotices p{
+    margin: 10px 0;
+    padding: 10px;
+    background: #f1f8f4;
+    border-left: 4px solid #40916c;
+    border-radius: 5px;
+} */
+
 .label{
     font-weight: bold;
     color: #40916c;
+}
+
+
+#studentNotices{
+    margin-top: 10px;
+    min-height: 50px;
+    border: 1px solid red;
 }

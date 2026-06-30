@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rooms - Admin</title>
+    <link rel="stylesheet" href="css/admin-rooms.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🌿 HostelHub</h2>
+
+    <ul>
+        <ul>
+    <li onclick="window.location.href='admin.html'">Dashboard</li>
+    <li onclick="window.location.href='students.html'">Students</li>
+    <li onclick="window.location.href='admin-rooms.html'">Rooms</li>
+    <li onclick="window.location.href='allotment.html'">Allotment</li>
+    <li>Complaints</li>
+    <li onclick="window.location.href='admin-notices.html'">Notices</li>
+    <li onclick="logout()">Logout</li>
+</ul>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Room Management</h1>
+
+    <div class="form">
+
+        <input type="text" id="roomNo" placeholder="Room Number">
+
+        <select id="roomType">
+            <option value="Double">Double Sharing</option>
+            <option value="Triple">Triple Sharing</option>
+        </select>
+
+        <button onclick="addRoom()">Add Room</button>
+
+    </div>
+
+    <h2>Available Rooms</h2>
+
+    <div id="roomList"></div>
+
+</div>
+
+<script src="js/admin-rooms.js"></script>   
+
+</body>
+</html>

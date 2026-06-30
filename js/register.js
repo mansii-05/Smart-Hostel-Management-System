@@ -10,6 +10,7 @@ document.getElementById("registerForm")
     let name = document.getElementById("name").value;
     let roll = document.getElementById("roll").value;
     let email = document.getElementById("email").value;
+    let preference = document.getElementById("preference").value;
     let password = document.getElementById("password").value;
     let confirmPassword =
         document.getElementById("confirmPassword").value;
@@ -56,6 +57,8 @@ document.getElementById("registerForm")
             roll: roll,
             email: email,
             password: password,
+            preference: preference,
+            room: "Not Assigned",
             photo: e.target.result
         };
 

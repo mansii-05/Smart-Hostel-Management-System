@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notices</title>
+    <link rel="stylesheet" href="css/students.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🌿 HostelHub</h2>
+
+    <ul>
+        <li onclick="window.location.href='admin.html'">Dashboard</li>
+    <li onclick="window.location.href='students.html'">Students</li>
+    <li onclick="window.location.href='admin-rooms.html'">Rooms</li>
+    <li onclick="window.location.href='allotment.html'">Allotment</li>
+    <li>Complaints</li>
+    <li onclick="window.location.href='admin-notices.html'">Notices</li>
+    <li onclick="logout()">Logout</li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Notice Board</h1>
+
+    <textarea
+        id="noticeText"
+        placeholder="Enter notice here"
+        rows="4"
+        cols="50">
+    </textarea>
+
+    <br><br>
+
+    <button onclick="addNotice()">
+        Add Notice
+    </button>
+
+    <div id="noticeList"></div>
+
+</div>
+
+<script src="js/notices.js"></script>
+
+</body>
+</html>

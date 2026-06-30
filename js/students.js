@@ -14,17 +14,12 @@ students.forEach(function(student){
     table.innerHTML += `
     
     <tr>
-
-        <td>
-            <img src="${student.photo}">
-        </td>
-
+        <td><img src="${student.photo}"></td>
         <td>${student.name}</td>
-
         <td>${student.roll}</td>
-
         <td>${student.email}</td>
-
+        <td>${student.preference}</td>
+        <td>${student.room}</td>
     </tr>
 
     `;
