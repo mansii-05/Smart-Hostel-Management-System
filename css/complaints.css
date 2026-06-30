@@ -1,0 +1,73 @@
+.page-subtitle{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.complaint-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.complaint-form,
+.complaint-history{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.complaint-form h2,
+.complaint-history h2{
+    color:#2d6a4f;
+    margin-bottom:20px;
+}
+
+.complaint-form label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.complaint-form textarea{
+    resize:none;
+}
+
+.complaint-form button{
+    margin-top:25px;
+    width:100%;
+    background:#2d6a4f;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.complaint-form button:hover{
+    background:#1b4332;
+}
+
+.empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:#999;
+}
+
+@media(max-width:900px){
+.complaint-container{
+    grid-template-columns:1fr;
+}
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints | HostelHub</title>
+
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+
+    <!-- Complaint Styles -->
+    <link rel="stylesheet" href="./css/complaints.css">
+
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+                <li onclick="window.location.href='profile.html'">
+                    👤 My Profile
+                </li>
+                <li onclick="window.location.href='notices.html'">
+                    📢 Notices
+                </li>
+                <li class="active">
+                    🛠 Complaints
+                </li>
+                <li onclick="window.location.href='fees.html'">
+                    💰 Fees
+                </li>
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">
+                    Welcome 👋
+                </h2>
+                <p>
+                    Raise and track your hostel complaints.
+                </p>
+            </div>
+            <img
+                id="profilePic"
+                src=""
+                alt="Profile">
+        </header>
+        <!-- Page Heading -->
+        <h1>🛠 Complaints</h1>
+        <p class="page-subtitle">
+            Raise a complaint regarding hostel facilities and track its status.
+        </p>
+        <!-- Complaint Layout -->
+        <div class="complaint-container">
+            <!-- Left -->
+            <div class="complaint-form">
+                <h2>Raise Complaint</h2>
+                <label>Category</label>
+                <select id="complaintCategory">
+                    <option value="">
+                        Select Category
+                    </option>
+                    <option>Electrical</option>
+                    <option>Plumbing</option>
+                    <option>Furniture</option>
+                    <option>Internet</option>
+                    <option>Cleaning</option>
+                    <option>Security</option>
+                    <option>Other</option>
+                </select>
+                <label>Complaint Title</label>
+                <input
+                    type="text"
+                    id="complaintTitle"
+                    placeholder="Enter complaint title">
+                <label>Description</label>
+                <textarea
+                    id="complaintDescription"
+                    rows="6"
+                    placeholder="Describe your problem..."></textarea>
+                <button id="submitComplaintBtn">
+                    Submit Complaint
+                </button>
+            </div>
+
+            <!-- Right -->
+            <div class="complaint-history">
+                <h2>My Complaints</h2>
+                <div id="complaintList">
+                    <div class="empty-state">
+                        No complaints submitted yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        function logout(){
+            localStorage.removeItem("loggedIn");
+            localStorage.removeItem("currentStudent");
+            window.location.href = "login.html";
+        }
+    </script>
+    <script src="./js/complaints.js"></script>
+</body>
+</html>
