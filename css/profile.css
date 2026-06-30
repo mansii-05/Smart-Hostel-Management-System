@@ -1,0 +1,117 @@
+/* ==========================================
+   PROFILE PAGE - profile.css
+========================================== */
+
+/* ========== PROFILE CONTAINER ========== */
+.profile-container {
+    margin-top: 30px;
+}
+
+.profile-form {
+    background: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-top: 30px;
+}
+
+.profile-form h2 {
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info p {
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.profile-info strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.profile-info span {
+    color: var(--text-gray);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    #profilePhotoLarge {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-form {
+        padding: 20px;
+    }
+
+    .profile-info p {
+        font-size: 14px;
+    }
+}

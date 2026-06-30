@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fees | HostelHub</title>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
+
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="./css/fees.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+                <li onclick="window.location.href='profile.html'">
+                    👤 My Profile
+                </li>
+                <li onclick="window.location.href='notices.html'">
+                    📢 Notices
+                </li>
+                <li onclick="window.location.href='complaints.html'">
+                    🛠 Complaints
+                </li>
+                <li class="active">
+                    💰 Fees
+                </li>
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">Welcome 👋</h2>
+                <p>View and manage your hostel fees.</p>
+            </div>
+            <img id="profilePic" src="" alt="Profile">
+        </header>
+
+        <!-- Page Heading -->
+        <h1>💰 Hostel Fees</h1>
+        <p class="page-subtitle">Track your fee payments and dues.</p>
+
+        <!-- Fee Summary -->
+        <div class="cards">
+            <div class="card">
+                <h3>💵 Total Fees</h3>
+                <p id="totalFees">₹0</p>
+            </div>
+            <div class="card">
+                <h3>✅ Paid</h3>
+                <p id="paidFees">₹0</p>
+            </div>
+            <div class="card">
+                <h3>⏳ Pending</h3>
+                <p id="pendingFees">₹0</p>
+            </div>
+        </div>
+
+        <!-- Fees Breakdown -->
+        <div class="fees-container">
+            <div class="fees-table">
+                <h2>Fee Breakdown</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feesTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 30px;">No fee records available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payment History -->
+            <div class="payment-history">
+                <h2>Payment History</h2>
+                <div id="paymentList">
+                    <div class="empty-state">
+                        <p>No payments recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/fees.js"></script>
+
+</body>
+
+</html>

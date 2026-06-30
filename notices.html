@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices | HostelHub</title>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
+
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="./css/notices.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+                <li onclick="window.location.href='profile.html'">
+                    👤 My Profile
+                </li>
+                <li class="active">
+                    📢 Notices
+                </li>
+                <li onclick="window.location.href='complaints.html'">
+                    🛠 Complaints
+                </li>
+                <li onclick="window.location.href='fees.html'">
+                    💰 Fees
+                </li>
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">Welcome 👋</h2>
+                <p>Stay updated with hostel announcements and notices.</p>
+            </div>
+            <img id="profilePic" src="" alt="Profile">
+        </header>
+
+        <!-- Page Heading -->
+        <h1>📢 Notices</h1>
+        <p class="page-subtitle">Read all hostel announcements and important notices.</p>
+
+        <!-- Notices List -->
+        <div id="noticesList">
+            <div class="empty-state">
+                <p>No notices available at the moment.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/notices.js"></script>
+
+</body>
+
+</html>

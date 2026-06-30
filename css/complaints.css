@@ -1,73 +1,262 @@
-.page-subtitle{
-    color:#666;
-    margin-bottom:25px;
+/* ==========================================
+   COMPLAINTS PAGE - complaints.css
+========================================== */
+
+/* ========== COMPLAINT CONTAINER ========== */
+.complaint-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
 }
 
-.complaint-container{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:30px;
-}
-
+/* ========== COMPLAINT FORM ========== */
 .complaint-form,
-.complaint-history{
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
+.complaint-history {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
 }
 
 .complaint-form h2,
-.complaint-history h2{
-    color:#2d6a4f;
-    margin-bottom:20px;
+.complaint-history h2 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 20px;
 }
 
-.complaint-form label{
-    display:block;
-    margin-top:18px;
-    margin-bottom:8px;
-    font-weight:bold;
+.complaint-form label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
 }
 
 .complaint-form input,
 .complaint-form select,
-.complaint-form textarea{
-    width:100%;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    font-size:15px;
+.complaint-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    margin-bottom: 4px;
 }
 
-.complaint-form textarea{
-    resize:none;
+.complaint-form input:focus,
+.complaint-form select:focus,
+.complaint-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
 }
 
-.complaint-form button{
-    margin-top:25px;
-    width:100%;
-    background:#2d6a4f;
-    color:white;
-    border:none;
-    padding:14px;
-    border-radius:10px;
-    cursor:pointer;
-    transition:.3s;
+.complaint-form textarea {
+    resize: vertical;
+    min-height: 120px;
 }
 
-.complaint-form button:hover{
-    background:#1b4332;
+.complaint-form button {
+    margin-top: 25px;
+    width: 100%;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.empty-state{
-    text-align:center;
-    padding:60px 20px;
-    color:#999;
+.complaint-form button:hover {
+    background: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.3);
 }
 
-@media(max-width:900px){
-.complaint-container{
-    grid-template-columns:1fr;
+.complaint-form button:active {
+    transform: translateY(0);
+}
+
+/* ========== COMPLAINT HISTORY ========== */
+#complaintList {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.complaint-box {
+    background: #f9fafb;
+    padding: 18px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--primary-green);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.complaint-box:hover {
+    background: white;
+    box-shadow: 0 4px 15px rgba(45, 106, 79, 0.15);
+    transform: translateX(4px);
+}
+
+.complaint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.complaint-header h4 {
+    color: var(--text-dark);
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.complaint-category {
+    color: var(--text-gray);
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+.complaint-description {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.complaint-footer {
+    color: var(--text-gray);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ========== BADGES ========== */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge-pending {
+    background: #fef08a;
+    color: #92400e;
+}
+
+.badge-in-progress {
+    background: #bfdbfe;
+    color: #1e40af;
+}
+
+.badge-resolved {
+    background: #bbf7d0;
+    color: #065f46;
+}
+
+.badge-rejected {
+    background: #fecaca;
+    color: #7f1d1d;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-state {
+    background: white;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-gray);
+    border-radius: 12px;
+}
+
+/* ========== ANIMATIONS ========== */
+.animate-slideIn {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========== SCROLLBAR STYLING ========== */
+#complaintList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#complaintList::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+#complaintList::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 10px;
+}
+
+#complaintList::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-green);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+    .complaint-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .complaint-form,
+    .complaint-history {
+        padding: 20px;
+    }
+
+    .complaint-form h2,
+    .complaint-history h2 {
+        font-size: 18px;
+    }
+
+    .complaint-box {
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    .complaint-header {
+        flex-direction: column;
+    }
+
+    .complaint-header h4 {
+        font-size: 15px;
+    }
+
+    .complaint-description {
+        font-size: 13px;
+    }
+
+    #complaintList {
+        max-height: 400px;
+    }
 }
 }

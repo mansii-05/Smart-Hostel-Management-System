@@ -6,26 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaints | HostelHub</title>
 
-    <script>
-        if (localStorage.getItem("loggedIn") !== "true") {
-            window.location.href = "login.html";
-        }
-    </script>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
 
-    <!-- Common Styles -->
-    <link rel="stylesheet" href="./css/dashboard.css">
-
-    <!-- Complaint Styles -->
+    <!-- Page Specific Styles -->
     <link rel="stylesheet" href="./css/complaints.css">
-
 </head>
 
 <body>
 
     <!-- ================= SIDEBAR ================= -->
-
     <aside class="sidebar">
-
         <div class="logo">
             <h2>🌿 HostelHub</h2>
         </div>
@@ -58,33 +49,24 @@
         <!-- Topbar -->
         <header class="topbar">
             <div>
-                <h2 id="welcome">
-                    Welcome 👋
-                </h2>
-                <p>
-                    Raise and track your hostel complaints.
-                </p>
+                <h2 id="welcome">Welcome 👋</h2>
+                <p>Raise and track your hostel complaints.</p>
             </div>
-            <img
-                id="profilePic"
-                src=""
-                alt="Profile">
+            <img id="profilePic" src="" alt="Profile">
         </header>
+
         <!-- Page Heading -->
         <h1>🛠 Complaints</h1>
-        <p class="page-subtitle">
-            Raise a complaint regarding hostel facilities and track its status.
-        </p>
+        <p class="page-subtitle">Raise a complaint regarding hostel facilities and track its status.</p>
+
         <!-- Complaint Layout -->
         <div class="complaint-container">
-            <!-- Left -->
+            <!-- Left: Complaint Form -->
             <div class="complaint-form">
                 <h2>Raise Complaint</h2>
                 <label>Category</label>
                 <select id="complaintCategory">
-                    <option value="">
-                        Select Category
-                    </option>
+                    <option value="">Select Category</option>
                     <option>Electrical</option>
                     <option>Plumbing</option>
                     <option>Furniture</option>
@@ -94,21 +76,13 @@
                     <option>Other</option>
                 </select>
                 <label>Complaint Title</label>
-                <input
-                    type="text"
-                    id="complaintTitle"
-                    placeholder="Enter complaint title">
+                <input type="text" id="complaintTitle" placeholder="Enter complaint title">
                 <label>Description</label>
-                <textarea
-                    id="complaintDescription"
-                    rows="6"
-                    placeholder="Describe your problem..."></textarea>
-                <button id="submitComplaintBtn">
-                    Submit Complaint
-                </button>
+                <textarea id="complaintDescription" rows="6" placeholder="Describe your problem..."></textarea>
+                <button class="btn-primary" id="submitComplaintBtn">Submit Complaint</button>
             </div>
 
-            <!-- Right -->
+            <!-- Right: Complaint History -->
             <div class="complaint-history">
                 <h2>My Complaints</h2>
                 <div id="complaintList">
@@ -119,13 +93,11 @@
             </div>
         </div>
     </main>
-    <script>
-        function logout(){
-            localStorage.removeItem("loggedIn");
-            localStorage.removeItem("currentStudent");
-            window.location.href = "login.html";
-        }
-    </script>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
     <script src="./js/complaints.js"></script>
+
 </body>
+
 </html>

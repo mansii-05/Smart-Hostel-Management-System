@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management | HostelHub Admin</title>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
+
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="./css/admin-complaints.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="window.location.href='admin.html'">
+                    📊 Dashboard
+                </li>
+                <li onclick="window.location.href='students.html'">
+                    👥 Students
+                </li>
+                <li onclick="window.location.href='admin-rooms.html'">
+                    🏠 Rooms
+                </li>
+                <li onclick="window.location.href='admin-notices.html'">
+                    📢 Notices
+                </li>
+                <li class="active">
+                    🛠 Complaints
+                </li>
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">Welcome 👋</h2>
+                <p>Manage and resolve student complaints.</p>
+            </div>
+        </header>
+
+        <!-- Page Heading -->
+        <h1>🛠 Complaint Management</h1>
+        <p class="page-subtitle">Review, filter, and resolve all student complaints.</p>
+
+        <!-- Filters and Search -->
+        <div class="filters-container">
+            <input type="text" id="searchInput" placeholder="Search by student name, email, or complaint title...">
+            
+            <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Internet">Internet</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Security">Security</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- Complaints Table -->
+        <div class="complaints-table-container">
+            <table class="complaints-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Category</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintsTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px;">
+                            <p>No complaints found. Loading...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- ================= COMPLAINT DETAIL MODAL ================= -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            
+            <h2>Complaint Details</h2>
+            
+            <div class="modal-body">
+                <div class="detail-row">
+                    <strong>Complaint ID:</strong>
+                    <span id="modalComplaintId">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Student Name:</strong>
+                    <span id="modalStudentName">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Email:</strong>
+                    <span id="modalStudentEmail">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Room Number:</strong>
+                    <span id="modalRoomNumber">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Category:</strong>
+                    <span id="modalCategory">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Title:</strong>
+                    <span id="modalTitle">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Description:</strong>
+                    <p id="modalDescription" style="margin-top: 8px; color: #666; line-height: 1.6;"></p>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Date:</strong>
+                    <span id="modalDate">-</span>
+                </div>
+                
+                <div class="detail-row">
+                    <strong>Status:</strong>
+                    <select id="modalStatusSelect" class="status-select">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="detail-row">
+                    <label>Response/Notes:</label>
+                    <textarea id="modalNotes" placeholder="Add admin notes or response to student..." rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveComplaintStatus()">Update Status</button>
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/admin-complaints.js"></script>
+
+</body>
+
+</html>

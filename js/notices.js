@@ -1,81 +1,55 @@
-let notices =
-    JSON.parse(
-        localStorage.getItem("notices")
-    ) || [];
+// ==========================================
+// NOTICES PAGE - notices.js
+// ==========================================
 
-displayNotices();
+// Initialize page
+initPage("notices");
 
-function addNotice(){
+// Get current student
+let student = getCurrentStudent();
 
-    let text =
-        document.getElementById(
-            "noticeText"
-        ).value;
+// Load and display all notices
+function loadNotices() {
+    let notices = JSON.parse(localStorage.getItem("notices")) || [];
+    let noticesList = document.getElementById("noticesList");
 
-    if(text === ""){
-        alert("Enter notice.");
+    if (notices.length === 0) {
+        noticesList.innerHTML = `
+            <div class="empty-state">
+                <p>No notices available at the moment.</p>
+            </div>
+        `;
         return;
     }
 
-    notices.push(text);
-
-    localStorage.setItem(
-        "notices",
-        JSON.stringify(notices)
-    );
-
-    document.getElementById(
-        "noticeText"
-    ).value = "";
-
-    displayNotices();
-}
-
-function displayNotices(){
-
-    let list =
-        document.getElementById(
-            "noticeList"
-        );
-
-    list.innerHTML = "";
+    noticesList.innerHTML = "";
 
     notices.forEach((notice, index) => {
+        // Handle both string notices and object notices
+        let noticeContent = typeof notice === "string" ? notice : notice.content || notice.text || "";
+        let noticeDate = notice.date || new Date().toLocaleDateString();
+        let noticeTitle = notice.title || "Hostel Notice";
 
-        list.innerHTML += `
-
-        <div class="room-card">
-
-            <p>${notice}</p>
-
-            <button onclick="deleteNotice(${index})">
-                Delete
-            </button>
-
-        </div>
-
+        let noticeHTML = `
+            <div class="notice-box animate-slideIn">
+                <div class="notice-header">
+                    <h4>${noticeTitle}</h4>
+                    <span class="notice-date">${noticeDate}</span>
+                </div>
+                <p>${noticeContent}</p>
+            </div>
         `;
+
+        noticesList.innerHTML += noticeHTML;
     });
 }
 
-function deleteNotice(index){
+// Reload notices when page becomes visible
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        loadNotices();
+    }
+});
 
-    notices.splice(index, 1);
-
-    localStorage.setItem(
-        "notices",
-        JSON.stringify(notices)
-    );
-
-    displayNotices();
-}
-
-function logout(){
-
-    localStorage.removeItem(
-        "adminLoggedIn"
-    );
-
-    window.location.href =
-        "admin-login.html";
-}
+// Load notices on page load
+loadNotices();

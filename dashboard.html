@@ -4,206 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard | HostelHub</title>
 
-    <script>
-        if (localStorage.getItem("loggedIn") !== "true") {
-            window.location.href = "login.html";
-        }
-    </script>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
 
-    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="./css/dashboard.css">
 </head>
 
 <body>
 
-    <!-- Sidebar -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
-
         <div class="logo">
             <h2>🌿 HostelHub</h2>
         </div>
-
         <nav>
             <ul>
-
-                <li onclick="showSection('dashboardSection')">
+                <li class="active">
                     🏠 Dashboard
                 </li>
-
-                <li onclick="showSection('profileSection')">
+                <li onclick="window.location.href='profile.html'">
                     👤 My Profile
                 </li>
-
-                <li onclick="showSection('noticeSection')">
+                <li onclick="window.location.href='notices.html'">
                     📢 Notices
                 </li>
-
-                <li onclick="window.location.href='complaints.html'">🛠 Complaints</li>
-
-                <li onclick="showSection('feesSection')">
+                <li onclick="window.location.href='complaints.html'">
+                    🛠 Complaints
+                </li>
+                <li onclick="window.location.href='fees.html'">
                     💰 Fees
                 </li>
-
                 <li onclick="logout()">
                     🚪 Logout
                 </li>
-
             </ul>
         </nav>
-
     </aside>
 
-
-    <!-- Main Area -->
-
+    <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
-
         <!-- Topbar -->
-
         <header class="topbar">
-
             <div>
-
-                <h2 id="welcome"></h2>
-
+                <h2 id="welcome">Welcome 👋</h2>
                 <p>Welcome back to HostelHub</p>
-
             </div>
-
-            <img id="profilePic" alt="Profile">
-
+            <img id="profilePic" src="" alt="Profile">
         </header>
 
+        <!-- Page Heading -->
+        <h1>📊 Dashboard</h1>
+        <p class="page-subtitle">Quick overview of your hostel information.</p>
 
-
-        <!-- ================= Dashboard ================= -->
-
-        <section id="dashboardSection" class="page">
-
-            <h1>Dashboard</h1>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>🏠 Room</h3>
-                    <p id="roomCard"></p>
-                </div>
-
-                <div class="card">
-                    <h3>💰 Pending Fees</h3>
-                    <p id="feesCard"></p>
-                </div>
-
-                <div class="card">
-                    <h3>🛠 Complaints</h3>
-                    <p id="complaintCard"></p>
-                </div>
-
-                <div class="card">
-                    <h3>📢 Notices</h3>
-                    <p id="noticeCard"></p>
-                </div>
-
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>🏠 Room</h3>
+                <p id="roomCard">-</p>
             </div>
-
-            <div class="latest-notice">
-
-                <h3>Latest Notice</h3>
-
-                <p id="latestNotice"></p>
-
+            <div class="card">
+                <h3>💰 Pending Fees</h3>
+                <p id="feesCard">₹0</p>
             </div>
-
-        </section>
-
-
-
-        <!-- ================= Profile ================= -->
-
-        <section id="profileSection" class="page" style="display:none;">
-
-            <h1>My Profile</h1>
-
-            <div class="profile-card">
-
-                <img id="profilePhotoLarge">
-
-                <div>
-
-                    <p><b>Name:</b> <span id="profileName"></span></p>
-
-                    <p><b>Roll:</b> <span id="profileRoll"></span></p>
-
-                    <p><b>Email:</b> <span id="profileEmail"></span></p>
-
-                    <p><b>Room:</b> <span id="profileRoom"></span></p>
-
-                    <p><b>Preference:</b> <span id="profilePreference"></span></p>
-
-                    <p><b>Pending Fees:</b> ₹<span id="profileFees"></span></p>
-
-                </div>
-
+            <div class="card">
+                <h3>🛠 Complaints</h3>
+                <p id="complaintCard">0</p>
             </div>
+            <div class="card">
+                <h3>📢 Notices</h3>
+                <p id="noticeCard">0</p>
+            </div>
+        </div>
 
-        </section>
-
-
-
-        <!-- ================= Notices ================= -->
-
-        <section id="noticeSection" class="page" style="display:none;">
-
-            <h1>Notices</h1>
-
-            <div id="allNotices"></div>
-
-        </section>
-
-
-
-        <!-- ================= Complaints ================= -->
-
-        <section id="complaintSection" class="page" style="display:none;">
-
-            <h1>Complaints</h1>
-
-            <div id="studentComplaints"></div>
-
-        </section>
-
-
-
-        <!-- ================= Fees ================= -->
-
-        <section id="feesSection" class="page" style="display:none;">
-
-            <h1>Fees</h1>
-
-            <div id="feesInfo"></div>
-
-        </section>
+        <!-- Latest Notice -->
+        <div class="latest-notice">
+            <h2>📢 Latest Notice</h2>
+            <div id="latestNotice">
+                <p style="color: #999; text-align: center; padding: 30px;">
+                    No notices available.
+                </p>
+            </div>
+        </div>
 
     </main>
 
-
-
-    <script>
-
-        function logout(){
-
-            localStorage.removeItem("loggedIn");
-
-            localStorage.removeItem("currentStudent");
-
-            window.location.href="login.html";
-
-        }
-
-    </script>
-
-    <script src="js/dashboard.js"></script>
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/dashboard.js"></script>
 
 </body>
+
 </html>

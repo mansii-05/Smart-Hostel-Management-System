@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | HostelHub</title>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="./css/common.css">
+
+    <!-- Page Specific Styles -->
+    <link rel="stylesheet" href="./css/profile.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="window.location.href='dashboard.html'">
+                    🏠 Dashboard
+                </li>
+                <li class="active">
+                    👤 My Profile
+                </li>
+                <li onclick="window.location.href='notices.html'">
+                    📢 Notices
+                </li>
+                <li onclick="window.location.href='complaints.html'">
+                    🛠 Complaints
+                </li>
+                <li onclick="window.location.href='fees.html'">
+                    💰 Fees
+                </li>
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">Welcome 👋</h2>
+                <p>View and manage your profile information.</p>
+            </div>
+            <img id="profilePic" src="" alt="Profile">
+        </header>
+
+        <!-- Page Heading -->
+        <h1>👤 My Profile</h1>
+        <p class="page-subtitle">View and update your hostel profile information.</p>
+
+        <!-- Profile Card -->
+        <div class="profile-container">
+            <div class="profile-card">
+                <img id="profilePhotoLarge" src="" alt="Profile Photo">
+                <div class="profile-info">
+                    <p><strong>Name:</strong> <span id="profileName">-</span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+                    <p><strong>Phone:</strong> <span id="profilePhone">-</span></p>
+                    <p><strong>Room Number:</strong> <span id="profileRoom">-</span></p>
+                    <p><strong>Block:</strong> <span id="profileBlock">-</span></p>
+                    <p><strong>Enrollment Date:</strong> <span id="profileEnrollment">-</span></p>
+                    <button class="btn-primary" onclick="editProfile()">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Form (Hidden by default) -->
+        <div id="editProfileForm" class="profile-form" style="display: none;">
+            <h2>Edit Profile</h2>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="editName" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" id="editPhone" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+                <label>Profile Photo URL</label>
+                <input type="text" id="editPhoto" placeholder="Enter photo URL">
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+                <button class="btn-secondary" onclick="cancelEdit()">Cancel</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/profile.js"></script>
+
+</body>
+
+</html>

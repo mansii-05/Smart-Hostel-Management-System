@@ -1,156 +1,67 @@
-// =============================
-// LOGIN CHECK
-// =============================
+// ==========================================
+// DASHBOARD PAGE - dashboard.js
+// ==========================================
 
-if (localStorage.getItem("loggedIn") !== "true") {
-    window.location.href = "login.html";
-}
+// Initialize page
+initPage("dashboard");
 
+// Get current student
+let student = getCurrentStudent();
 
-// =============================
-// GET LATEST STUDENT DATA
-// =============================
+// Display dashboard cards
+function displayDashboard() {
+    if (!student) return;
 
-let currentStudent = JSON.parse(
-    localStorage.getItem("currentStudent")
-);
+    // Room Card
+    document.getElementById("roomCard").textContent =
+        student.room || "Not Assigned";
 
-let students =
-    JSON.parse(localStorage.getItem("students"))
-    || [];
+    // Fees Card
+    let allFees = JSON.parse(localStorage.getItem("fees")) || [];
+    let studentFees = allFees.filter(f => f.studentEmail === student.email && f.status === "Pending");
+    let totalPending = studentFees.reduce((sum, f) => sum + parseFloat(f.amount || 0), 0);
+    document.getElementById("feesCard").textContent =
+        "₹" + totalPending.toLocaleString();
 
-let student =
-    students.find(s => s.email === currentStudent.email);
+    // Complaints Card
+    let allComplaints = JSON.parse(localStorage.getItem("complaints")) || [];
+    let studentComplaints = allComplaints.filter(c => c.studentEmail === student.email);
+    document.getElementById("complaintCard").textContent =
+        studentComplaints.length;
 
-if (!student) {
-    alert("Student not found!");
-    window.location.href = "login.html";
-}
+    // Notices Card
+    let notices = JSON.parse(localStorage.getItem("notices")) || [];
+    document.getElementById("noticeCard").textContent =
+        notices.length;
 
-// Refresh latest data
-localStorage.setItem(
-    "currentStudent",
-    JSON.stringify(student)
-);
-
-
-// =============================
-// TOP BAR
-// =============================
-
-document.getElementById("welcome").innerHTML =
-    `Welcome, <span>${student.name}</span> 👋`;
-
-document.getElementById("profilePic").src =
-    student.photo;
-
-
-// =============================
-// DASHBOARD CARDS
-// =============================
-
-document.getElementById("roomCard").innerText =
-    student.room || "Not Assigned";
-
-document.getElementById("feesCard").innerText =
-    "₹" + (student.pendingFees || 0);
-
-document.getElementById("complaintCard").innerText =
-    student.complaints
-        ? student.complaints.length
-        : 0;
-
-
-// =============================
-// NOTICES
-// =============================
-
-let notices =
-    JSON.parse(localStorage.getItem("notices"))
-    || [];
-
-document.getElementById("noticeCard").innerText =
-    notices.length;
-
-document.getElementById("latestNotice").innerText =
-    notices.length
-        ? notices[notices.length - 1]
-        : "No notices available.";
-
-
-// Notice Page
-
-let noticeContainer =
-    document.getElementById("allNotices");
-
-if(noticeContainer){
-
-    if(notices.length===0){
-
-        noticeContainer.innerHTML =
-            "<p>No notices available.</p>";
-
+    // Latest Notice
+    let latestNoticeEl = document.getElementById("latestNotice");
+    if (notices.length > 0) {
+        let latestNotice = notices[notices.length - 1];
+        let noticeContent = typeof latestNotice === "string" ? latestNotice : latestNotice.content || latestNotice.text || "";
+        let noticeTitle = typeof latestNotice === "string" ? "Latest Notice" : latestNotice.title || "Latest Notice";
+        
+        latestNoticeEl.innerHTML = `
+            <div class="notice-box">
+                <h4>${noticeTitle}</h4>
+                <p>${noticeContent}</p>
+            </div>
+        `;
+    } else {
+        latestNoticeEl.innerHTML = `
+            <p style="color: #999; text-align: center; padding: 30px;">
+                No notices available.
+            </p>
+        `;
     }
+}
 
-    else{
-
-        notices.forEach(function(notice){
-
-            noticeContainer.innerHTML += `
-                <div class="notice-box">
-                    📢 ${notice}
-                </div>
-            `;
-
-        });
-
+// Reload dashboard when page becomes visible
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        displayDashboard();
     }
+});
 
-}
-
-
-// =============================
-// PROFILE
-// =============================
-
-document.getElementById("profilePhotoLarge").src =
-    student.photo;
-
-document.getElementById("profileName").innerText =
-    student.name;
-
-document.getElementById("profileRoll").innerText =
-    student.roll;
-
-document.getElementById("profileEmail").innerText =
-    student.email;
-
-document.getElementById("profileRoom").innerText =
-    student.room || "Not Assigned";
-
-document.getElementById("profilePreference").innerText =
-    student.preference || "Not Selected";
-
-document.getElementById("profileFees").innerText =
-    student.pendingFees || 0;
-
-
-// =============================
-// SECTION NAVIGATION
-// =============================
-
-function showSection(sectionId){
-
-    let pages =
-        document.querySelectorAll(".page");
-
-    pages.forEach(function(page){
-
-        page.style.display = "none";
-
-    });
-
-    document.getElementById(sectionId).style.display =
-        "block";
-
-}
+// Display dashboard on page load
+displayDashboard();
