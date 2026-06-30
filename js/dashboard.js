@@ -1,58 +1,156 @@
-// Check if user is logged in
-if(localStorage.getItem("loggedIn") !== "true"){
+// =============================
+// LOGIN CHECK
+// =============================
+
+if (localStorage.getItem("loggedIn") !== "true") {
     window.location.href = "login.html";
 }
 
-// Get current student
-let student = JSON.parse(
+
+// =============================
+// GET LATEST STUDENT DATA
+// =============================
+
+let currentStudent = JSON.parse(
     localStorage.getItem("currentStudent")
 );
 
-console.log(student);
+let students =
+    JSON.parse(localStorage.getItem("students"))
+    || [];
 
-// Welcome message
+let student =
+    students.find(s => s.email === currentStudent.email);
+
+if (!student) {
+    alert("Student not found!");
+    window.location.href = "login.html";
+}
+
+// Refresh latest data
+localStorage.setItem(
+    "currentStudent",
+    JSON.stringify(student)
+);
+
+
+// =============================
+// TOP BAR
+// =============================
+
 document.getElementById("welcome").innerHTML =
     `Welcome, <span>${student.name}</span> 👋`;
 
-// Profile picture
 document.getElementById("profilePic").src =
     student.photo;
 
-// Student information
-document.getElementById("studentName").innerHTML =
-    "<span class='label'>Name:</span> " +
+
+// =============================
+// DASHBOARD CARDS
+// =============================
+
+document.getElementById("roomCard").innerText =
+    student.room || "Not Assigned";
+
+document.getElementById("feesCard").innerText =
+    "₹" + (student.pendingFees || 0);
+
+document.getElementById("complaintCard").innerText =
+    student.complaints
+        ? student.complaints.length
+        : 0;
+
+
+// =============================
+// NOTICES
+// =============================
+
+let notices =
+    JSON.parse(localStorage.getItem("notices"))
+    || [];
+
+document.getElementById("noticeCard").innerText =
+    notices.length;
+
+document.getElementById("latestNotice").innerText =
+    notices.length
+        ? notices[notices.length - 1]
+        : "No notices available.";
+
+
+// Notice Page
+
+let noticeContainer =
+    document.getElementById("allNotices");
+
+if(noticeContainer){
+
+    if(notices.length===0){
+
+        noticeContainer.innerHTML =
+            "<p>No notices available.</p>";
+
+    }
+
+    else{
+
+        notices.forEach(function(notice){
+
+            noticeContainer.innerHTML += `
+                <div class="notice-box">
+                    📢 ${notice}
+                </div>
+            `;
+
+        });
+
+    }
+
+}
+
+
+// =============================
+// PROFILE
+// =============================
+
+document.getElementById("profilePhotoLarge").src =
+    student.photo;
+
+document.getElementById("profileName").innerText =
     student.name;
 
-document.getElementById("studentRoll").innerHTML =
-    "<span class='label'>Roll No:</span> " +
+document.getElementById("profileRoll").innerText =
     student.roll;
 
-document.getElementById("studentEmail").innerHTML =
-    "<span class='label'>Email:</span> " +
+document.getElementById("profileEmail").innerText =
     student.email;
 
-// Notices
-let notices =
-    JSON.parse(
-        localStorage.getItem("notices")
-    ) || [];
+document.getElementById("profileRoom").innerText =
+    student.room || "Not Assigned";
 
-console.log(notices);
+document.getElementById("profilePreference").innerText =
+    student.preference || "Not Selected";
 
-let noticeDiv =
-    document.getElementById(
-        "studentNotices"
-    );
+document.getElementById("profileFees").innerText =
+    student.pendingFees || 0;
 
-console.log(noticeDiv);
 
-if(noticeDiv){
+// =============================
+// SECTION NAVIGATION
+// =============================
 
-    notices.forEach(function(notice){
+function showSection(sectionId){
 
-        noticeDiv.innerHTML +=
-            `<p>📢 ${notice}</p>`;
+    let pages =
+        document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+
+        page.style.display = "none";
 
     });
 
-}   
+    document.getElementById(sectionId).style.display =
+        "block";
+
+}

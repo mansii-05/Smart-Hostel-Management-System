@@ -18,84 +18,194 @@
 <body>
 
     <!-- Sidebar -->
-    <div class="sidebar">
-        <h2>HostelHub</h2>
+    <aside class="sidebar">
 
-        <ul>
-            <li><a href="dashboard.html">Dashboard</a></li> 
-            <li><a href="#">Fees</a></li>
-            <li><a href="#">Complaints</a></li>
-            <li><a href="#">Notices</a></li>
-            <li><a href="#">Profile</a></li>
-            <li onclick="logout()">Logout</li>
-        </ul>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main-content">
-
-        <!-- Top Bar -->
-        <div class="topbar">
-
-            <h2 id="welcome"></h2>
-
-            <div class="profile">
-                🔔
-                <img id="profilePic" alt="Profile">
-            </div>
-
+        <div class="logo">
+            <h2>🏠 HostelHub</h2>
         </div>
 
-        <h1>Student Dashboard</h1>
+        <nav>
+            <ul>
 
-        <!-- Dashboard Cards -->
-        <div class="cards">
+                <li onclick="showSection('dashboardSection')">
+                    🏠 Dashboard
+                </li>
 
-            <div class="card">
-                <h3>🏠 Room Number</h3>
-                <p>204</p>
+                <li onclick="showSection('profileSection')">
+                    👤 My Profile
+                </li>
+
+                <li onclick="showSection('noticeSection')">
+                    📢 Notices
+                </li>
+
+                <li onclick="showSection('complaintSection')">
+                    🛠 Complaints
+                </li>
+
+                <li onclick="showSection('feesSection')">
+                    💰 Fees
+                </li>
+
+                <li onclick="logout()">
+                    🚪 Logout
+                </li>
+
+            </ul>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Area -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2 id="welcome"></h2>
+
+                <p>Welcome back to HostelHub</p>
+
             </div>
 
-            <div class="card">
-                <h3>💰 Pending Fees</h3>
-                <p>₹5000</p>
+            <img id="profilePic" alt="Profile">
+
+        </header>
+
+
+
+        <!-- ================= Dashboard ================= -->
+
+        <section id="dashboardSection" class="page">
+
+            <h1>Dashboard</h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>🏠 Room</h3>
+                    <p id="roomCard"></p>
+                </div>
+
+                <div class="card">
+                    <h3>💰 Pending Fees</h3>
+                    <p id="feesCard"></p>
+                </div>
+
+                <div class="card">
+                    <h3>🛠 Complaints</h3>
+                    <p id="complaintCard"></p>
+                </div>
+
+                <div class="card">
+                    <h3>📢 Notices</h3>
+                    <p id="noticeCard"></p>
+                </div>
+
             </div>
 
-            <div class="card">
-                <h3>🛠 Complaints</h3>
-                <p>2</p>
+            <div class="latest-notice">
+
+                <h3>Latest Notice</h3>
+
+                <p id="latestNotice"></p>
+
             </div>
 
-            <div class="card">
-                <h3>📢 Notices</h3>
-                <p>5</p>
+        </section>
+
+
+
+        <!-- ================= Profile ================= -->
+
+        <section id="profileSection" class="page" style="display:none;">
+
+            <h1>My Profile</h1>
+
+            <div class="profile-card">
+
+                <img id="profilePhotoLarge">
+
+                <div>
+
+                    <p><b>Name:</b> <span id="profileName"></span></p>
+
+                    <p><b>Roll:</b> <span id="profileRoll"></span></p>
+
+                    <p><b>Email:</b> <span id="profileEmail"></span></p>
+
+                    <p><b>Room:</b> <span id="profileRoom"></span></p>
+
+                    <p><b>Preference:</b> <span id="profilePreference"></span></p>
+
+                    <p><b>Pending Fees:</b> ₹<span id="profileFees"></span></p>
+
+                </div>
+
             </div>
 
-        </div>
+        </section>
 
-        <!-- Student Information -->
-        <div class="student-details">
-            <h3>Student Information</h3>
-            <p id="studentName"></p>
-            <p id="studentRoll"></p>
-            <p id="studentEmail"></p>
-        </div>
-        <div class="student-details">
-            <h3>📢 Notices</h3>
-            <div id="studentNotices"></div>
-        </div>
-    </div>
+
+
+        <!-- ================= Notices ================= -->
+
+        <section id="noticeSection" class="page" style="display:none;">
+
+            <h1>Notices</h1>
+
+            <div id="allNotices"></div>
+
+        </section>
+
+
+
+        <!-- ================= Complaints ================= -->
+
+        <section id="complaintSection" class="page" style="display:none;">
+
+            <h1>Complaints</h1>
+
+            <div id="studentComplaints"></div>
+
+        </section>
+
+
+
+        <!-- ================= Fees ================= -->
+
+        <section id="feesSection" class="page" style="display:none;">
+
+            <h1>Fees</h1>
+
+            <div id="feesInfo"></div>
+
+        </section>
+
+    </main>
+
+
 
     <script>
-        function logout() {
+
+        function logout(){
+
             localStorage.removeItem("loggedIn");
+
             localStorage.removeItem("currentStudent");
-            window.location.href = "login.html";
+
+            window.location.href="login.html";
+
         }
+
     </script>
 
     <script src="js/dashboard.js"></script>
 
 </body>
-
 </html>
