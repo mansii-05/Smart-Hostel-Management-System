@@ -51,6 +51,33 @@
     background: #f9fafb;
 }
 
+/* ========== ADMIN FEE PANEL ========== */
+.fees-admin-panel {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.fee-form {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.fee-form select,
+.fee-form input,
+.fee-form button {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.fee-form button {
+    cursor: pointer;
+}
+
 /* ========== PAYMENT HISTORY ========== */
 .payment-history {
     background: white;
@@ -81,6 +108,26 @@
 
 .payment-box:hover {
     background: #f1f5f9;
+}
+
+.payment-action-card {
+    margin-top: 24px;
+    padding: 24px;
+    background: #f8fbf9;
+    border: 1px solid #d8f3dc;
+    border-radius: 12px;
+    box-shadow: var(--shadow-small);
+}
+
+.payment-action-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.payment-action-card p {
+    color: var(--text-gray);
+    margin-bottom: 16px;
+    line-height: 1.6;
 }
 
 .payment-header {
@@ -132,6 +179,10 @@
         grid-template-columns: 1fr;
     }
 
+    .fee-form {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+
     .fees-table table {
         font-size: 12px;
     }
@@ -146,6 +197,10 @@
     .fees-container {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+
+    .fee-form {
+        grid-template-columns: 1fr;
     }
 
     .fees-table,

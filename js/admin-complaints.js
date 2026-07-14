@@ -16,6 +16,14 @@ function getAllComplaints() {
     return JSON.parse(localStorage.getItem("complaints")) || [];
 }
 
+// Get the student's current room so the admin view stays in sync with allotments.
+function getStudentRoomNumber(complaint) {
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+    const student = students.find(student => student.email === complaint.studentEmail);
+
+    return student?.room || complaint.roomNumber || "N/A";
+}
+
 // Load and display complaints
 function loadComplaints() {
     let complaints = getAllComplaints();
@@ -24,7 +32,7 @@ function loadComplaints() {
     if (complaints.length === 0) {
         complaintsTableBody.innerHTML = `
             <tr>
-                <td colspan="7" style="text-align: center; padding: 30px;">
+                <td colspan="8" style="text-align: center; padding: 30px;">
                     <p>No complaints available.</p>
                 </td>
             </tr>
@@ -60,7 +68,7 @@ function displayFilteredComplaints() {
     if (filtered.length === 0) {
         complaintsTableBody.innerHTML = `
             <tr>
-                <td colspan="7" style="text-align: center; padding: 30px;">
+                <td colspan="8" style="text-align: center; padding: 30px;">
                     <p>No complaints match your search criteria.</p>
                 </td>
             </tr>
@@ -80,6 +88,7 @@ function displayFilteredComplaints() {
             <tr>
                 <td><small>${complaint.id}</small></td>
                 <td>${complaint.studentName}</td>
+                <td>${getStudentRoomNumber(complaint)}</td>
                 <td>${complaint.category}</td>
                 <td>${complaint.title}</td>
                 <td>${complaint.date}</td>
@@ -124,7 +133,7 @@ function openModal(complaintId) {
     document.getElementById("modalComplaintId").textContent = currentComplaint.id;
     document.getElementById("modalStudentName").textContent = currentComplaint.studentName;
     document.getElementById("modalStudentEmail").textContent = currentComplaint.studentEmail;
-    document.getElementById("modalRoomNumber").textContent = currentComplaint.roomNumber;
+    document.getElementById("modalRoomNumber").textContent = getStudentRoomNumber(currentComplaint);
     document.getElementById("modalCategory").textContent = currentComplaint.category;
     document.getElementById("modalTitle").textContent = currentComplaint.title;
     document.getElementById("modalDescription").textContent = currentComplaint.description;

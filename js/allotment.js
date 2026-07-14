@@ -35,16 +35,15 @@ function displayStudents() {
             <td>${student.room}</td>
 
             <td>
-
-                <select id="room${index}">
-                    <option>Select Room</option>
-                    ${options}
-                </select>
-
-                <button onclick="assignRoom(${index})">
-                    Assign
-                </button>
-
+                <div class="allotment-actions">
+                    <select id="room${index}">
+                        <option>Select Room</option>
+                        ${options}
+                    </select>
+                    <button type="button" onclick="assignRoom(${index})">
+                        Assign
+                    </button>
+                </div>
             </td>
 
         </tr>

@@ -3,11 +3,21 @@ let rooms = JSON.parse(localStorage.getItem("rooms")) || [];
 
 // Render rooms
 function displayRooms(){
-    let list = document.getElementById("roomList");
-    list.innerHTML = "";
+    let doubleRoomList = document.getElementById("doubleRoomList");
+    let tripleRoomList = document.getElementById("tripleRoomList");
+    doubleRoomList.innerHTML = "";
+    tripleRoomList.innerHTML = "";
 
-    rooms.forEach((room, index) => {
-        list.innerHTML += `
+    const sortedRooms = rooms
+        .map((room, index) => ({ room, index }))
+        .sort((a, b) => String(a.room.roomNo).localeCompare(
+            String(b.room.roomNo),
+            undefined,
+            { numeric: true, sensitivity: "base" }
+        ));
+
+    sortedRooms.forEach(({ room, index }) => {
+        const roomCard = `
             <div class="room-card">
                 <h3>Room ${room.roomNo}</h3>
                 <p>Type: ${room.type}</p>
@@ -15,6 +25,12 @@ function displayRooms(){
                 <button onclick="removeRoom(${index})">Remove</button>
             </div>
         `;
+
+        if (room.type === "Triple") {
+            tripleRoomList.innerHTML += roomCard;
+        } else {
+            doubleRoomList.innerHTML += roomCard;
+        }
     });
 }
 

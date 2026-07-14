@@ -3,51 +3,111 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HostelHub</title>
+
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
 
-    <div class="sidebar">
-        <h2>🌿 HostelHub</h2>
-
-        <ul>
-            <li>Dashboard</li>
-            <li onclick="window.location.href='students.html'">Students</li>
-            <li onclick="window.location.href='admin-rooms.html'">Rooms</li>
-            <li onclick="window.location.href='allotment.html'">Allotment</li>
-            <li>Complaints</li>
-            <li onclick="window.location.href='admin-notices.html'">Notices</li>
-            <li onclick="logout()">Logout</li>
-        </ul>
-    </div>
-
-    <div class="main-content">
-
-        <h1>Admin Dashboard</h1>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Total Students</h3>
-                <p id="studentCount">0</p>
-            </div>
-
-            <div class="card">
-                <h3>Available Rooms</h3>
-                <p>20</p>
-            </div>
-
-            <div class="card">
-                <h3>Complaints</h3>
-                <p>0</p>
-            </div>
-
+    <aside class="sidebar" id="adminSidebar">
+        <div class="logo">
+            <h2>🌿 HostelHub</h2>
+            <span>Admin Panel</span>
         </div>
 
-    </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="admin.html">📊 Dashboard</a></li>
+                <li><a href="students.html">👥 Students</a></li>
+                <li><a href="admin-rooms.html">🏠 Rooms</a></li>
+                <li><a href="allotment.html">🗂 Room Allotment</a></li>
+                <li><a href="admin-complaints.html">🛠 Complaints</a></li>
+                <li><a href="admin-notices.html">📢 Notices</a></li>
+            <li><a href="admin-fees.html">💰 Fees</a></li>
+                <li><button class="sidebar-logout" onclick="logout()">🚪 Logout</button></li>
+            </ul>
+        </nav>
+    </aside>
 
+    <main class="main-content admin-main">
+
+        <header class="topbar topbar-admin">
+            <div class="topbar-left">
+                <div>
+                    <h2 id="welcome">Welcome Back, Hostel Admin 👋</h2>
+                </div>
+                <div class="date-chip" id="todayDate"></div>
+            </div>
+            <div class="admin-profile">
+                <span class="profile-role">ADMINISTRATOR</span>
+            </div>
+        </header>
+
+        <section class="section stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div>
+                    <p id="totalStudents">0</p>
+                    <span>Total Students</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">🏨</div>
+                <div>
+                    <p id="totalRooms">0</p>
+                    <span>Total Rooms</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">🛏️</div>
+                <div>
+                    <p id="occupiedRooms">0</p>
+                    <span>Occupied Rooms</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">🧩</div>
+                <div>
+                    <p id="availableRooms">0</p>
+                    <span>Available Rooms</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div>
+                    <p id="complaintsCount">0</p>
+                    <span>Complaints</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">📣</div>
+                <div>
+                    <p id="noticesCount">0</p>
+                    <span>Notices</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">Fees</div>
+                <div>
+                    <p id="feesCollected">₹0</p>
+                    <span>Fees Collected</span>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon">Due</div>
+                <div>
+                    <p id="feesPending">₹0</p>
+                    <span>Fees Pending</span>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script src="js/utils.js"></script>
     <script src="js/admin.js"></script>
 
 </body>

@@ -1,0 +1,134 @@
+/* ===========================
+   ADMIN LAYOUT
+=========================== */
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f7fa;
+    display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    min-height:100vh;
+    background:#0f172a;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    overflow-y:auto;
+}
+
+.logo{
+    padding:30px 20px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo h2{
+    margin:0;
+    color:#d8f3dc;
+}
+
+.logo span{
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:20px 0;
+    margin:0;
+}
+
+.sidebar li{
+    margin:6px 15px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:14px 18px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar .active a{
+    background:#2d6a4f;
+}
+
+/* Main */
+
+.main-content{
+    margin-left:250px;
+    width:calc(100% - 250px);
+    padding:30px;
+}
+
+/* Topbar */
+
+.topbar{
+    background:white;
+    border-radius:15px;
+    padding:20px 25px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+}
+
+.topbar h2{
+    margin:0;
+    color:#1e293b;
+}
+
+.topbar p{
+    margin-top:6px;
+    color:#64748b;
+}
+
+.admin-profile{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:center;
+}
+
+.admin-role{
+    font-size:12px;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.admin-profile h4{
+    margin-top:4px;
+    font-size:18px;
+    color:#1f2937;
+    font-weight:600;
+}
+
+/* Page Heading */
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    margin:0;
+    color:#1b4332;
+}
+
+.page-title p{
+    color:#64748b;
+    margin-top:8px;
+}

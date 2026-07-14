@@ -9,16 +9,17 @@
 
 .notice-box {
     background: white;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-left: 5px solid var(--primary-green);
-    border-radius: var(--border-radius);
+    max-width: 500px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--primary-green);
+    border-radius: 8px;
     box-shadow: var(--shadow-small);
     transition: all 0.3s ease;
 }
 
 .notice-box:hover {
-    transform: translateX(8px);
+    transform: translateX(4px);
     box-shadow: var(--shadow);
 }
 
@@ -26,12 +27,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .notice-header h4 {
     color: var(--text-dark);
-    font-size: 17px;
+    font-size: 15px;
     margin: 0;
 }
 
@@ -44,8 +45,8 @@
 
 .notice-box p {
     color: var(--text-gray);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.5;
     margin: 0;
 }
 
@@ -63,6 +64,17 @@
         opacity: 1;
         transform: translateX(0);
     }
+}
+
+/* ========== SECTION ========== */
+.notices-section {
+    margin-top: 30px;
+}
+
+.section-title {
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    font-size: 20px;
 }
 
 /* ========== EMPTY STATE ========== */

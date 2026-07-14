@@ -4,33 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <title>Students</title>
-    <link rel="stylesheet" href="css/students.css">
+     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin.css">
+
 </head>
 
 <body>
 
-<div class="sidebar">
-
-    <h2>🌿 HostelHub</h2>
-
-    <ul>
-        <li><a href="admin.html">Dashboard</a></li>
-        <li><a href="students.html">Students</a></li>
-        <li onclick="window.location.href='admin-rooms.html'">Rooms</li>
-        <li onclick="window.location.href='allotment.html'">Allotment</li>
-        <li>Complaints</li>
-        <li onclick="window.location.href='admin-notices.html'">Notices</li>
-        <li onclick="logout()">Logout</li>
-    </ul>
-
-</div>
+<aside class="sidebar">
+    <div class="logo">
+        <h2>🌿 HostelHub</h2>
+        <span>Admin Panel</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="admin.html">📊 Dashboard</a></li>
+            <li class="active"><a href="students.html">👥 Students</a></li>
+            <li><a href="admin-rooms.html">🏠 Rooms</a></li>
+            <li><a href="allotment.html">🗂 Room Allotment</a></li>
+            <li><a href="admin-complaints.html">🛠 Complaints</a></li>
+            <li><a href="admin-notices.html">📢 Notices</a></li>
+            <li><a href="admin-fees.html">💰 Fees</a></li>
+            <li><button class="sidebar-logout" onclick="logout()">🚪 Logout</button></li>
+        </ul>
+    </nav>
+</aside>
 
 <div class="main-content">
+    <div class="top-bar">
+        <div class="page-header">
+    <div>
+        <h1>Students</h1>
+        <p class="page-subtitle">
+            Manage all registered hostel students.
+        </p>
+    </div>
+    <!-- <div class="page-actions">
+        
+        <button
+            class="btn-primary"
+            onclick="window.location.href='add-student.html'">
 
-    <h1>Registered Students</h1>
+            + Add Student
 
+        </button>
+
+    </div> -->
+
+</div>
+    </div>
     <table>
-
         <thead>
             <tr>
                 <th>Photo</th>
@@ -39,17 +62,17 @@
                 <th>Email</th>
                 <th>Preference</th>
                 <th>Room</th>
+                <th>Action</th>
             </tr>
         </thead>
-
         <tbody id="studentTable">
-
         </tbody>
-
     </table>
+
 
 </div>
 
+<script src="js/utils.js"></script>
 <script src="js/students.js"></script>
 
 </body>

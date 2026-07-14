@@ -6,110 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fees | HostelHub</title>
 
-    <!-- Shared Styles -->
     <link rel="stylesheet" href="./css/common.css">
-
-    <!-- Page Specific Styles -->
     <link rel="stylesheet" href="./css/fees.css">
 </head>
 
 <body>
 
-    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
         <div class="logo">
             <h2>🌿 HostelHub</h2>
         </div>
         <nav>
             <ul>
-                <li onclick="window.location.href='dashboard.html'">
-                    🏠 Dashboard
-                </li>
-                <li onclick="window.location.href='profile.html'">
-                    👤 My Profile
-                </li>
-                <li onclick="window.location.href='notices.html'">
-                    📢 Notices
-                </li>
-                <li onclick="window.location.href='complaints.html'">
-                    🛠 Complaints
-                </li>
-                <li class="active">
-                    💰 Fees
-                </li>
-                <li onclick="logout()">
-                    🚪 Logout
-                </li>
+                <li onclick="window.location.href='dashboard.html'">🏠 Dashboard</li>
+                <li onclick="window.location.href='profile.html'">👤 My Profile</li>
+                <li onclick="window.location.href='notices.html'">📢 Notices</li>
+                <li onclick="window.location.href='complaints.html'">🛠 Complaints</li>
+                <li class="active">💰 Fees</li>
+                <li onclick="logout()">🚪 Logout</li>
             </ul>
         </nav>
     </aside>
 
-    <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
-        <!-- Topbar -->
         <header class="topbar">
             <div>
                 <h2 id="welcome">Welcome 👋</h2>
-                <p>View and manage your hostel fees.</p>
+                <p>View and manage hostel fees.</p>
             </div>
             <img id="profilePic" src="" alt="Profile">
         </header>
 
-        <!-- Page Heading -->
         <h1>💰 Hostel Fees</h1>
-        <p class="page-subtitle">Track your fee payments and dues.</p>
+        <p class="page-subtitle">Shared hostel and mess fee settings for all students.</p>
 
-        <!-- Fee Summary -->
-        <div class="cards">
-            <div class="card">
-                <h3>💵 Total Fees</h3>
-                <p id="totalFees">₹0</p>
-            </div>
-            <div class="card">
-                <h3>✅ Paid</h3>
-                <p id="paidFees">₹0</p>
-            </div>
-            <div class="card">
-                <h3>⏳ Pending</h3>
-                <p id="pendingFees">₹0</p>
-            </div>
-        </div>
-
-        <!-- Fees Breakdown -->
-        <div class="fees-container">
+        <div id="adminFeesPanel" class="fees-admin-panel" style="display:none;">
             <div class="fees-table">
-                <h2>Fee Breakdown</h2>
+                <h2>Fee Settings</h2>
+                <form id="feeSettingsForm" class="fee-form">
+                    <input type="number" id="hostelFeeInput" placeholder="Hostel Fee" min="0" step="0.01" required>
+                    <input type="number" id="messFeeInput" placeholder="Mess Fee" min="0" step="0.01" required>
+                    <button type="submit">Save Fee Settings</button>
+                </form>
+                <h2>Student Payment Summary</h2>
                 <table>
                     <thead>
                         <tr>
-                            <th>Description</th>
-                            <th>Amount</th>
+                            <th>Student Name</th>
+                            <th>Hostel Fee Status</th>
+                            <th>Mess Fee Status</th>
+                            <th>Total Paid</th>
+                            <th>Pending Amount</th>
+                            <th>Payment Date</th>
                             <th>Status</th>
-                            <th>Due Date</th>
                         </tr>
                     </thead>
-                    <tbody id="feesTableBody">
-                        <tr>
-                            <td colspan="4" style="text-align: center; padding: 30px;">No fee records available.</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="adminFeesTableBody"></tbody>
                 </table>
             </div>
+        </div>
 
-            <!-- Payment History -->
-            <div class="payment-history">
-                <h2>Payment History</h2>
-                <div id="paymentList">
-                    <div class="empty-state">
-                        <p>No payments recorded yet.</p>
+        <div id="studentFeesPanel" class="fees-container" style="display:none;">
+            <div class="fees-table">
+                <h2>Pay Fees</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>🏠 Hostel Fee</h3>
+                        <p id="hostelFeeValue">₹0</p>
                     </div>
+                    <div class="card">
+                        <h3>🍽 Mess Fee</h3>
+                        <p id="messFeeValue">₹0</p>
+                    </div>
+                    <div class="card">
+                        <h3>💳 Total Amount</h3>
+                        <p id="totalFeeValue">₹0</p>
+                    </div>
+                    <div class="card">
+                        <h3>✅ Status</h3>
+                        <p id="paymentStatusValue">Pending</p>
+                    </div>
+                </div>
+                <div class="payment-action-card">
+                    <h3>Make a payment</h3>
+                    <p id="paymentSummaryNote">The Pay Now button simulates payment and can be connected to a real gateway later.</p>
+                    <button id="payNowButton" class="btn-primary">Pay Now</button>
                 </div>
             </div>
         </div>
 
     </main>
 
-    <!-- Scripts -->
     <script src="./js/utils.js"></script>
     <script src="./js/fees.js"></script>
 

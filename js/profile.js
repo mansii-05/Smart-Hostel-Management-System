@@ -2,13 +2,11 @@
 // PROFILE PAGE - profile.js
 // ==========================================
 
-// Initialize page
 initPage("profile");
 
-// Get current student
 let student = getCurrentStudent();
+let selectedPhotoBase64 = "";
 
-// Display profile information
 function displayProfile() {
     if (!student) return;
 
@@ -18,66 +16,80 @@ function displayProfile() {
     document.getElementById("profileRoom").textContent = student.room || "-";
     document.getElementById("profileBlock").textContent = student.block || "-";
     document.getElementById("profileEnrollment").textContent = student.enrollmentDate || "-";
-    document.getElementById("profilePhotoLarge").src = student.photo || "images/default-avatar.png";
-    document.getElementById("profilePhotoLarge").onerror = function() {
+
+    const profileImage = document.getElementById("profilePhotoLarge");
+    profileImage.src = student.photo || "images/default-avatar.png";
+    profileImage.onerror = function() {
         this.src = "images/default-avatar.png";
     };
 }
 
-// Edit profile
+function handlePhotoSelection(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById("photoPreview");
+
+    if (!file) {
+        selectedPhotoBase64 = "";
+        preview.src = student.photo || "images/default-avatar.png";
+        preview.style.display = student.photo ? "block" : "none";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        selectedPhotoBase64 = e.target.result;
+        preview.src = selectedPhotoBase64;
+        preview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+}
+
 function editProfile() {
     document.getElementById("editProfileForm").style.display = "block";
-    
-    // Populate form with current data
     document.getElementById("editName").value = student.name || "";
     document.getElementById("editPhone").value = student.phone || "";
-    document.getElementById("editPhoto").value = student.photo || "";
-    
-    // Scroll to form
+    document.getElementById("editPhoto").value = "";
+    selectedPhotoBase64 = "";
+
+    const preview = document.getElementById("photoPreview");
+    preview.src = student.photo || "images/default-avatar.png";
+    preview.style.display = student.photo ? "block" : "none";
+
     document.getElementById("editProfileForm").scrollIntoView({ behavior: "smooth" });
 }
 
-// Save profile changes
 function saveProfile() {
-    let newName = document.getElementById("editName").value.trim();
-    let newPhone = document.getElementById("editPhone").value.trim();
-    let newPhoto = document.getElementById("editPhoto").value.trim();
+    const newName = document.getElementById("editName").value.trim();
+    const newPhone = document.getElementById("editPhone").value.trim();
 
     if (!newName) {
         showNotification("Please enter a name", "error");
         return;
     }
 
-    // Update student object
     student.name = newName;
     student.phone = newPhone;
-    student.photo = newPhoto;
+    student.photo = selectedPhotoBase64 || student.photo || "";
 
-    // Update in students array
-    let students = JSON.parse(localStorage.getItem("students")) || [];
-    let index = students.findIndex(s => s.email === student.email);
-    
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+    const index = students.findIndex(item => item.email === student.email);
+
     if (index !== -1) {
         students[index] = student;
         localStorage.setItem("students", JSON.stringify(students));
     }
 
-    // Update currentStudent
     localStorage.setItem("currentStudent", JSON.stringify(student));
-
-    // Refresh display
     displayProfile();
     setTopbar();
-    
-    // Hide form and show notification
+
     document.getElementById("editProfileForm").style.display = "none";
     showNotification("Profile updated successfully!", "success");
 }
 
-// Cancel edit
 function cancelEdit() {
     document.getElementById("editProfileForm").style.display = "none";
 }
 
-// Display profile on page load
+document.getElementById("editPhoto").addEventListener("change", handlePhotoSelection);
 displayProfile();

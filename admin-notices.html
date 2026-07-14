@@ -1,29 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Notices</title>
-    <link rel="stylesheet" href="css/students.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - Admin | HostelHub</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/notices.css">
 </head>
 
 <body>
 
-<div class="sidebar">
+<aside class="sidebar">
+    <div class="logo">
+        <h2>🌿 HostelHub</h2>
+        <span>Admin Panel</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="admin.html">📊 Dashboard</a></li>
+            <li><a href="students.html">👥 Students</a></li>
+            <li><a href="admin-rooms.html">🏠 Rooms</a></li>
+            <li><a href="allotment.html">🗂 Room Allotment</a></li>
+            <li><a href="admin-complaints.html">🛠 Complaints</a></li>
+            <li class="active"><a href="admin-notices.html">📢 Notices</a></li>
+            <li><a href="admin-fees.html">💰 Fees</a></li>
+            <li><button class="sidebar-logout" onclick="logout()">🚪 Logout</button></li>
+        </ul>
+    </nav>
+</aside>
 
-    <h2>🌿 HostelHub</h2>
-
-    <ul>
-        <li onclick="window.location.href='admin.html'">Dashboard</li>
-    <li onclick="window.location.href='students.html'">Students</li>
-    <li onclick="window.location.href='admin-rooms.html'">Rooms</li>
-    <li onclick="window.location.href='allotment.html'">Allotment</li>
-    <li>Complaints</li>
-    <li onclick="window.location.href='admin-notices.html'">Notices</li>
-    <li onclick="logout()">Logout</li>
-    </ul>
-
-</div>
-
-<div class="main-content">
+<main class="main-content">
 
     <h1>Notice Board</h1>
 
@@ -40,10 +46,14 @@
         Add Notice
     </button>
 
-    <div id="noticeList"></div>
+    <section class="notices-section" style="margin-top: 30px;">
+        <h2 class="section-title">All Added Notices</h2>
+        <div id="noticesList"></div>
+    </section>
 
-</div>
+</main>
 
+<script src="js/utils.js"></script>
 <script src="js/notices.js"></script>
 
 </body>

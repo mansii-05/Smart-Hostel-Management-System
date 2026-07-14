@@ -6,47 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | HostelHub</title>
 
-    <!-- Shared Styles -->
     <link rel="stylesheet" href="./css/common.css">
-
-    <!-- Page Specific Styles -->
     <link rel="stylesheet" href="./css/profile.css">
 </head>
 
 <body>
 
-    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
         <div class="logo">
             <h2>🌿 HostelHub</h2>
         </div>
         <nav>
             <ul>
-                <li onclick="window.location.href='dashboard.html'">
-                    🏠 Dashboard
-                </li>
-                <li class="active">
-                    👤 My Profile
-                </li>
-                <li onclick="window.location.href='notices.html'">
-                    📢 Notices
-                </li>
-                <li onclick="window.location.href='complaints.html'">
-                    🛠 Complaints
-                </li>
-                <li onclick="window.location.href='fees.html'">
-                    💰 Fees
-                </li>
-                <li onclick="logout()">
-                    🚪 Logout
-                </li>
+                <li onclick="window.location.href='dashboard.html'">🏠 Dashboard</li>
+                <li class="active">👤 My Profile</li>
+                <li onclick="window.location.href='notices.html'">📢 Notices</li>
+                <li onclick="window.location.href='complaints.html'">🛠 Complaints</li>
+                <li onclick="window.location.href='fees.html'">💰 Fees</li>
+                <li onclick="logout()">🚪 Logout</li>
             </ul>
         </nav>
     </aside>
 
-    <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
-        <!-- Topbar -->
         <header class="topbar">
             <div>
                 <h2 id="welcome">Welcome 👋</h2>
@@ -55,11 +37,9 @@
             <img id="profilePic" src="" alt="Profile">
         </header>
 
-        <!-- Page Heading -->
         <h1>👤 My Profile</h1>
         <p class="page-subtitle">View and update your hostel profile information.</p>
 
-        <!-- Profile Card -->
         <div class="profile-container">
             <div class="profile-card">
                 <img id="profilePhotoLarge" src="" alt="Profile Photo">
@@ -75,7 +55,6 @@
             </div>
         </div>
 
-        <!-- Edit Profile Form (Hidden by default) -->
         <div id="editProfileForm" class="profile-form" style="display: none;">
             <h2>Edit Profile</h2>
             <div class="form-group">
@@ -87,8 +66,9 @@
                 <input type="text" id="editPhone" placeholder="Enter your phone number">
             </div>
             <div class="form-group">
-                <label>Profile Photo URL</label>
-                <input type="text" id="editPhoto" placeholder="Enter photo URL">
+                <label>Upload Profile Photo</label>
+                <input type="file" id="editPhoto" accept="image/*">
+                <img id="photoPreview" class="photo-preview" src="" alt="Preview">
             </div>
             <div class="form-actions">
                 <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
@@ -98,7 +78,6 @@
 
     </main>
 
-    <!-- Scripts -->
     <script src="./js/utils.js"></script>
     <script src="./js/profile.js"></script>
 
