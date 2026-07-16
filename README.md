@@ -10,6 +10,11 @@ A responsive **Hostel Management System** built using **HTML, CSS, and JavaScrip
 The application digitizes everyday hostel operations including student management, room allotment, complaints, notices, fee management, and student profiles while using **LocalStorage** for persistent data.
 
 ---
+## 🎥 Project Demo
+
+A complete walkthrough of the **Smart Hostel Management System**, showcasing the key features and functionality of the application.
+
+🔗 **Watch the Demo:** *https://youtu.be/ynBh97kKP5s*
 
 # ✨ Features
 
