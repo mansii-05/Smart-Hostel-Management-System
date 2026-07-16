@@ -14,17 +14,15 @@ function displayProfile() {
     document.getElementById("profileEmail").textContent = student.email || "-";
     document.getElementById("profilePhone").textContent = student.phone || "-";
     document.getElementById("profileRoom").textContent = student.room || "-";
-    document.getElementById("profileBlock").textContent = student.block || "-";
-    document.getElementById("profileEnrollment").textContent = student.enrollmentDate || "-";
-
-    const profileImage = document.getElementById("profilePhotoLarge");
+    
+    const profileImage = document.getElementById("profilePhoto");
     profileImage.src = student.photo || "images/default-avatar.png";
     profileImage.onerror = function() {
         this.src = "images/default-avatar.png";
     };
 }
 
-function handlePhotoSelection(event) {
+function handlePhotoSelection(event) {  
     const file = event.target.files[0];
     const preview = document.getElementById("photoPreview");
 

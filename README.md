@@ -11,23 +11,6 @@ The application digitizes everyday hostel operations including student managemen
 
 ---
 
-## 🎥 Demo
-
-> Add your GIF or screenshots here
-
-```md
-![Demo](images/demo.gif)
-```
-
-or
-
-```
-📹 Video Demo:
-https://youtu.be/your-video-link
-```
-
----
-
 # ✨ Features
 
 ## 👨‍💼 Admin Portal
@@ -55,18 +38,6 @@ https://youtu.be/your-video-link
 - View Notices
 - Pay Hostel & Mess Fees
 - View Payment Status
-
----
-
-# 📷 Screenshots
-
-| Landing Page | Admin Dashboard |
-|--------------|----------------|
-| Add Image | Add Image |
-
-| Student Dashboard | Fee Management |
-|-------------------|---------------|
-| Add Image | Add Image |
 
 ---
 
@@ -127,7 +98,7 @@ Run using **Live Server** or open `index.html`.
 ### Admin
 
 ```
-Username : admin
+Username : admin@hostel.com
 Password : admin123
 ```
 

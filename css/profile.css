@@ -101,11 +101,14 @@
         gap: 20px;
     }
 
-    #profilePhotoLarge {
-        width: 150px;
-        height: 150px;
-        margin: 0 auto;
-    }
+    #profilePhoto{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #2d6a4f;
+    display:block;
+}
 
     .form-actions {
         flex-direction: column;
